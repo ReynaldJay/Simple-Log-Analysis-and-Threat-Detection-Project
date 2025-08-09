@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Log Analysis and Threat Detection Project</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button aria-label="Toggle dark/light mode" class="mode-toggle" id="modeToggle" title="Toggle Dark/Light Mode">
+    <div class="ball"></div>
+  </button>
+  <header>
+    Simple Log Analysis and Threat Detection Project
+    <div>Developed by <strong>Reynald Jay Ebon</strong> </div>
+  </header>
+  <main>
+    <section class="panel">
+      <label for="logInput">Paste logs here or import a file (.csv, .log, .txt):</label>
+      <textarea id="logInput" placeholder="Paste your logs here..."></textarea>
+      <input type="file" id="fileInput" accept=".csv,.log,.txt" />
+      <div class="buttons">
+        <button id="analyzeBtn">Analyze Logs</button>
+        <button id="clearBtn">Clear Logs</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="filter-buttons" role="group" aria-label="Log filter options">
+          <button data-filter="all" class="filter-btn active">Show All</button>
+          <button data-filter="threats" class="filter-btn">Show Threats</button>
+          <button data-filter="safe" class="filter-btn">Show Safe Logs</button>
+        </div>
+      </div>
+
+      <div class="logs-list" id="logsList" aria-live="polite" aria-label="List of analyzed logs"></div>
+      <div class="counter" id="logCounter">No logs analyzed yet.</div>
+    </section>
+
+    <section class="panel" id="chartContainer" aria-label="Events chart summary">
+      <div id="chartLegend" style="text-align:center; margin-bottom: 0.5rem; font-weight: 600; user-select:none;"></div>
+      <canvas id="eventsChart" height="200" aria-hidden="true"></canvas>
+    </section>
+  </main>
+
+  <div class="export-buttons" role="group" aria-label="Export options">
+    <button data-format="csv">Export CSV</button>
+    <button data-format="json">Export JSON</button>
+    <button data-format="log">Export LOG</button>
+    <button data-format="txt">Export TXT</button>
+    <button data-format="xml">Export XML</button>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

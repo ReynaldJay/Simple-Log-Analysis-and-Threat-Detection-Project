@@ -1,0 +1,267 @@
+/* Reset & base */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #121212;
+  color: #eee;
+  display: flex; flex-direction: column; min-height: 100vh;
+  transition: background-color 0.3s, color 0.3s;
+}
+.light {
+  background-color: #fefefe;
+  color: #222;
+}
+
+header {
+  text-align: center;
+  padding: 1rem 1rem 0.5rem;
+  font-size: 1.9rem;
+  font-weight: 700;
+  user-select: none;
+  line-height: 1.2;
+}
+header div {
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 0.25rem;
+  color: var(--subtitle-color);
+  user-select: none;
+}
+header div strong {
+  font-weight: 700;
+}
+
+main {
+  flex: 1;
+  padding: 1rem;
+  max-width: 900px;
+  margin: 0 auto 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: var(--panel-shadow);
+}
+
+/* Variables for dark/light */
+:root {
+  --dark-bg: #121212;
+  --dark-panel-bg: #1e1e1e;
+  --dark-panel-shadow: rgba(0,0,0,0.7);
+  --dark-safe: #28a745;
+  --dark-yellow: #ffc107;
+  --dark-orange: #fd7e14;
+  --dark-red: #dc3545;
+  --dark-button-bg: #333;
+  --dark-button-hover: #444;
+  --dark-input-bg: #222;
+  --dark-input-border: #444;
+  --dark-subtitle-color: #bbb;
+
+  --light-bg: #fefefe;
+  --light-panel-bg: #fff;
+  --light-panel-shadow: rgba(0,0,0,0.1);
+  --light-safe: #198754;
+  --light-yellow: #e0a800;
+  --light-orange: #d48806;
+  --light-red: #c82333;
+  --light-button-bg: #ddd;
+  --light-button-hover: #ccc;
+  --light-input-bg: #f9f9f9;
+  --light-input-border: #ccc;
+  --light-subtitle-color: #555;
+}
+body {
+  --panel-bg: var(--dark-panel-bg);
+  --panel-shadow: var(--dark-panel-shadow);
+  --safe-color: var(--dark-safe);
+  --yellow-color: var(--dark-yellow);
+  --orange-color: var(--dark-orange);
+  --red-color: var(--dark-red);
+  --button-bg: var(--dark-button-bg);
+  --button-hover: var(--dark-button-hover);
+  --input-bg: var(--dark-input-bg);
+  --input-border: var(--dark-input-border);
+  --subtitle-color: var(--dark-subtitle-color);
+}
+body.light {
+  --panel-bg: var(--light-panel-bg);
+  --panel-shadow: var(--light-panel-shadow);
+  --safe-color: var(--light-safe);
+  --yellow-color: var(--light-yellow);
+  --orange-color: var(--light-orange);
+  --red-color: var(--light-red);
+  --button-bg: var(--light-button-bg);
+  --button-hover: var(--light-button-hover);
+  --input-bg: var(--light-input-bg);
+  --input-border: var(--light-input-border);
+  --subtitle-color: var(--light-subtitle-color);
+}
+
+textarea, input[type="file"] {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.9rem;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: 5px;
+  padding: 0.5rem;
+  color: inherit;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.buttons {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+button {
+  cursor: pointer;
+  background-color: var(--button-bg);
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 5px;
+  color: inherit;
+  font-weight: 600;
+  transition: background-color 0.25s;
+  user-select: none;
+}
+button:hover:not(:disabled) {
+  background-color: var(--button-hover);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Logs list */
+.logs-list {
+  max-height: 300px;
+  overflow-y: auto;
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: inherit;
+  border: 1px solid var(--input-border);
+}
+.log-item {
+  display: flex;
+  align-items: center;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--input-border);
+}
+.log-item:last-child {
+  border-bottom: none;
+}
+.status-indicator {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+.status-safe {
+  background-color: var(--safe-color);
+}
+.status-yellow {
+  background-color: var(--yellow-color);
+}
+.status-orange {
+  background-color: var(--orange-color);
+}
+.status-red {
+  background-color: var(--red-color);
+}
+
+/* Chart container */
+#chartContainer {
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: var(--panel-shadow);
+}
+
+/* Export and filter controls */
+.controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.counter {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  font-size: 1rem;
+  user-select: none;
+  color: var(--subtitle-color);
+}
+
+/* Export buttons container at bottom */
+.export-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: auto;
+  padding: 1rem 0;
+  background: var(--panel-bg);
+  border-top: 1px solid var(--input-border);
+}
+
+/* Dark/Light mode toggle */
+.mode-toggle {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: var(--button-bg);
+  border: none;
+  border-radius: 20px;
+  width: 50px;
+  height: 26px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 3px;
+  user-select: none;
+  z-index: 999;
+}
+.mode-toggle .ball {
+  width: 20px;
+  height: 20px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+.mode-toggle.light .ball {
+  transform: translateX(24px);
+}
+
+/* Scrollbar for logs */
+.logs-list::-webkit-scrollbar {
+  width: 8px;
+}
+.logs-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+.logs-list::-webkit-scrollbar-thumb {
+  background-color: var(--input-border);
+  border-radius: 4px;
+}
