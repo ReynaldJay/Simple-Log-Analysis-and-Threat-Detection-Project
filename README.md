@@ -1,10 +1,6 @@
 # Simple-Log-Analysis-and-Threat-Detection-Project
 Simple web app for offline log analysis and threat detection. Import logs (.csv, .log, .txt), categorize threats (Critical, Warning, Suspicious, Safe), filter results, visualize event trends with charts, and export filtered data. Dark/light mode and easy-to-use UI included.
 
-# Simple Log Analysis and Threat Detection Project
-
-This is a web application designed for offline use that helps analyze system or network logs to detect potential security threats. It supports importing logs via copy-paste or file upload (.csv, .log, .txt), categorizes entries based on threat severity, and provides interactive filtering and visualization tools.
-
 ---
 
 ## Features
