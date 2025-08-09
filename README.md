@@ -40,8 +40,7 @@ This is a web application designed for offline use that helps analyze system or 
 
 ---
 
-Developed by **Reynald Jay Ebon** with the help of AI tools as a guide.
+Developed by **Reynald Jay Ebon**.
 
 ---
 
-Feel free to customize or let me know if you want it more detailed or formal!
